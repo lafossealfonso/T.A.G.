@@ -25,6 +25,12 @@ public class MenuManager : MonoBehaviour
     public float maskOffPosX;
     public float maskOffWidth;
 
+    [Header("Online")]
+    [SerializeField] private NetworkTestUI networkUI;
+    [Tooltip("Online versions of levels are separate scenes named <level>_Online.")]
+    [SerializeField] private string onlineSceneSuffix = "_Online";
+    public bool onlineMode = false;
+
     private void Start()
     {
         foreach(MMF_Player player in feedbackPlayOnStart)
@@ -96,10 +102,17 @@ public class MenuManager : MonoBehaviour
 
     public void LoadLevelScene(string sceneName)
     {
+        if (onlineMode)
+        {
+            // Host picked a level: create the Relay game, then load that level's online scene.
+            networkUI.HostGame(sceneName);
+            return;
+        }
+
         StartCoroutine(LoadSceneCoroutine(sceneName));
     }
 
-    
+
     private IEnumerator ProgressMenuCoroutine(GameObject menu)
     {
         // Fade in to black
@@ -132,4 +145,11 @@ public class MenuManager : MonoBehaviour
         // Fade back out
         transitionPlayer.FeedbacksList[1].Play(Vector3.zero);
     }
+
+    public void SetOnlineMode(bool online)
+    {
+        onlineMode = online;
+    }
+
+    
 }

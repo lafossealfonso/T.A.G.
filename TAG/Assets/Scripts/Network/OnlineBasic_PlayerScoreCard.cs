@@ -46,7 +46,7 @@ public class OnlineBasic_PlayerScoreCard : NetworkBehaviour
                     NetworkedGameManager.Instance.ServerPlayerReachedMaxScore(OwnerClientId);
             }
         }
-        else
+        else if (playerData.canMove.Value)
         {
             scoreValue.Value = Mathf.Max(
                 0f, scoreValue.Value - fillSpeed * drainSpeedMultiplier * Time.fixedDeltaTime);

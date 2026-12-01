@@ -635,6 +635,8 @@ MonoBehaviour:
     m_InternalValue: 0
   teleportingVisual: {fileID: 0}
   playerCollider: {fileID: 0}
+  roundWins:
+    m_InternalValue: 0
 --- !u!114 &976026684148196506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -652,6 +654,9 @@ MonoBehaviour:
   rotationSpeed: 30
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   readyAction: {fileID: -704496826298494302, guid: 32630a4e8d9f78f4aa1430fb62ec391b, type: 3}
+  boostForce: 100
+  slowDuration: 3
+  slowMultiplier: 0.3
   exitSnapDuration: 0.1
   localTagRequestCooldown: 0.5
 --- !u!50 &8141301608024371217

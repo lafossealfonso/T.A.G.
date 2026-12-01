@@ -140,6 +140,13 @@ public class NetworkedPlayerManager : MonoBehaviour
                 NetworkedPlayerData data = obj.GetComponent<NetworkedPlayerData>();
                 if (data != null && data.profileIndex.Value >= 0)
                     clientProfileIndex[kvp.Key] = data.profileIndex.Value;
+
+                // Anyone who connected before this scene loaded (the host, who connects in the Menu)
+                // never triggered OnClientConnectedCallback here, so set them up now.
+                foreach (ulong id in new List<ulong>(NetworkManager.Singleton.ConnectedClientsIds))
+                {
+                    ServerAssignClient(id);
+                }
             }
         }
     }
@@ -226,27 +233,24 @@ public class NetworkedPlayerManager : MonoBehaviour
 
     private void HandleClientConnected(ulong clientId)
     {
-        // On the host this callback fires for every client, including the
-        // host's own local client. On a pure client build it only ever fires
-        // for itself. Everything below is server-authority logic, so it must
-        // not run on non-host clients.
         if (!NetworkManager.Singleton.IsServer) return;
+        ServerAssignClient(clientId);
+    }
+
+    private void ServerAssignClient(ulong clientId)
+    {
+        if (clientProfileIndex.ContainsKey(clientId)) return; // already set up
 
         int profileIndex = GetFirstAvailableProfile();
         clientProfileIndex[clientId] = profileIndex;
 
-        // Same index used for spawn point, score card slot, and profile
-        // priority -- all driven by connection order, same as the old system.
         int connectionOrderIndex = clientProfileIndex.Count - 1;
 
         PositionPlayerAtSpawn(clientId, connectionOrderIndex);
         ApplyProfileToPlayer(clientId, profileIndex);
         ApplySlotIndexToPlayer(clientId, connectionOrderIndex);
 
-        // TODO still remaining:
-        // - hook into BasicGameMode.PlayerHasJoined() equivalent once that's converted
-
-        Debug.Log($"Client {clientId} connected, assigned profile {profileIndex}, slot {connectionOrderIndex}");
+        Debug.Log($"Client {clientId} assigned profile {profileIndex}, slot {connectionOrderIndex}");
     }
 
     private void HandleClientDisconnected(ulong clientId)

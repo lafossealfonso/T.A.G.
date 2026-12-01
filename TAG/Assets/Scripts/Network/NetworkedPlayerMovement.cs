@@ -25,12 +25,25 @@ public class NetworkedPlayerMovement : NetworkBehaviour
     private NetworkedPlayerData playerData;
     private Vector2 moveInput;
 
+    [Header("Pads")]
+    [SerializeField] private float boostForce = 10f;
+    [SerializeField] private float slowDuration = 2f;
+    [SerializeField] private float slowMultiplier = 0.5f;
+
+    private float slowFactor = 1f;
+    private Coroutine slowRoutine;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         playerData = GetComponent<NetworkedPlayerData>();
-        NetworkedReadyUI readyUI = NetworkedPlayerManager.Instance.GetReadyUISlot(playerData.slotIndex.Value);
-        if (readyUI != null) readyUI.PlayJoinFeedback(playerData.slotIndex.Value);
+
+        // In the Menu there's no NetworkedPlayerManager yet, so don't assume it exists.
+        if (NetworkedPlayerManager.Instance != null)
+        {
+            NetworkedReadyUI readyUI = NetworkedPlayerManager.Instance.GetReadyUISlot(playerData.slotIndex.Value);
+            if (readyUI != null) readyUI.PlayJoinFeedback(playerData.slotIndex.Value);
+        }
     }
 
     public override void OnNetworkSpawn()
@@ -87,8 +100,8 @@ public class NetworkedPlayerMovement : NetworkBehaviour
         float drag = playerData.isIt.Value ? 0.88f : 0.9f;
 
         rb.linearVelocity = new Vector2(
-            moveInput.x * moveSpeed,
-            moveInput.y * moveSpeed
+            moveInput.x * moveSpeed * slowFactor,
+            moveInput.y * moveSpeed * slowFactor
         ) + rb.linearVelocity * drag;
     }
 
@@ -212,5 +225,28 @@ public class NetworkedPlayerMovement : NetworkBehaviour
 
         NetworkedReadyUI readyUI = NetworkedPlayerManager.Instance.GetReadyUISlot(playerData.slotIndex.Value);
         if (readyUI != null) readyUI.PlayNudgeFeedback(playerData.slotIndex.Value);
+    }
+
+    // Obstacles Logic
+
+    public void BoostPad()
+    {
+        if (!IsOwner) return;
+        rb.AddForce(rb.linearVelocity.normalized * boostForce, ForceMode2D.Impulse);
+    }
+
+    public void SlowPad()
+    {
+        if (!IsOwner) return;
+        if (slowRoutine != null) StopCoroutine(slowRoutine); // re-entering restarts the timer, doesn't stack
+        slowRoutine = StartCoroutine(SlowRoutine());
+    }
+
+    private IEnumerator SlowRoutine()
+    {
+        slowFactor = slowMultiplier;
+        yield return new WaitForSeconds(slowDuration);
+        slowFactor = 1f;
+        slowRoutine = null;
     }
 }
