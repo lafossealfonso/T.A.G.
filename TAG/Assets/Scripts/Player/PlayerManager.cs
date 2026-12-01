@@ -375,6 +375,11 @@ public class PlayerManager : MonoBehaviour
         {
             player.GetComponent<PlayerMovement>().canMove = canMove;
         }
+
+        foreach (Basic_PlayerScoreCard scoreCard in scoreCards)
+        {
+            scoreCard.playerCanMove = canMove;
+        }
     }
 
     public void SetPlayerTestMode()

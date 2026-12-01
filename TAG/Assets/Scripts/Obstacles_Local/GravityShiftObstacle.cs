@@ -1,3 +1,4 @@
+using MoreMountains.Feedbacks;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -14,6 +15,7 @@ public class GravityShiftObstacle : MonoBehaviour
     
     [SerializeField] private TextMeshProUGUI[] timerTexts;
     [SerializeField] private bool inMenu = false;
+
 
     [Header("Timing (seconds)")]
     [SerializeField] private float initialWait = 10f;
@@ -258,6 +260,7 @@ public class GravityShiftObstacle : MonoBehaviour
 
     private void ActivateGravity(Vector2 direction)
     {
+        
         Physics2D.gravity = direction.normalized * gravityStrength;
 
         // Re-scan every time so players who joined after Start are included.

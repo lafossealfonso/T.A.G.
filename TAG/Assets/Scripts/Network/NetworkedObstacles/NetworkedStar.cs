@@ -78,6 +78,7 @@ public class NetworkedStar : NetworkBehaviour
     // equivalent of ResetLevelForNextRound() to bring the star back.
     public void ServerResetStar()
     {
+
         if (!IsServer) return;
         isAvailable.Value = true;
     }

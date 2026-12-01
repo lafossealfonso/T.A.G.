@@ -17,6 +17,7 @@ public class Basic_PlayerScoreCard : MonoBehaviour
     private float timer;
     bool decorFill = false;
 
+    public bool playerCanMove = false;
     [SerializeField] Image fillSlideRenderer;
 
     public int playerScore = 0;
@@ -166,7 +167,7 @@ public class Basic_PlayerScoreCard : MonoBehaviour
                 reverseScoreSlider.value -= fillSpeed * Time.deltaTime;
             }
 
-            else if (playerMovementScript.isIt == false)
+            else if (playerMovementScript.isIt == false && playerCanMove == true)
             {
                 scoreSlider.value -= fillSpeed * 0.3f * Time.deltaTime;
                 reverseScoreSlider.value += fillSpeed * 0.3f * Time.deltaTime;
