@@ -268,12 +268,14 @@ public class NetworkedPlayerManager : MonoBehaviour
             return;
 
         NetworkObject playerObject = client.PlayerObject;
-        if (playerObject == null) return; // Player Prefab not assigned yet in NetworkManager Inspector
+        if (playerObject == null) return;
 
-        if (spawnIndex >= 0 && spawnIndex < spawnPoints.Count)
-        {
-            playerObject.transform.position = spawnPoints[spawnIndex].position;
-        }
+        if (spawnIndex < 0 || spawnIndex >= spawnPoints.Count) return;
+
+        // The owner's machine decides where the player is, so ask the owner to move itself
+        // (same route the round reset uses). Works for the host's own player too.
+        NetworkedPlayerData data = playerObject.GetComponent<NetworkedPlayerData>();
+        if (data != null) data.ServerTeleportOwnerTo(spawnPoints[spawnIndex].position);
     }
 
     private void ApplySlotIndexToPlayer(ulong clientId, int index)

@@ -118,7 +118,7 @@ public class NetworkTestUI : MonoBehaviour
 
         if (!UGSBootstrap.IsSignedIn)
         {
-            SetStatus("Still connecting to online services. Try again in a moment.");
+            SetStatus("Try again in a moment.");
             return;
         }
 
@@ -145,7 +145,7 @@ public class NetworkTestUI : MonoBehaviour
         {
             Debug.LogException(e);
             EndJoinAttempt();
-            SetStatus("That code didn't work. Check it and try again.");
+            SetStatus("That code didn't work.");
         }
         catch (Exception e)
         {

@@ -68,6 +68,12 @@ public class NetworkedStar : NetworkBehaviour
 
         if (playerData.isTeleporting.Value) return;
 
+        Debug.Log($"[Star] request from client {requestingClientId}: canMove={playerData.canMove.Value}, pos={playerObject.transform.position}");
+
+        // The star can only be picked up while the round is live. canMove is false in the
+        // lobby and during the round splash, true only while play is actually running.
+        if (!playerData.canMove.Value) return;
+
         isAvailable.Value = false;
         playerData.ServerSetIsIt(true);
 
