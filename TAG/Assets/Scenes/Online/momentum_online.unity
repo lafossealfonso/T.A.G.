@@ -2420,6 +2420,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8403956429379598098}
     m_Modifications:
+    - target: {fileID: 913968489475099580, guid: 1793846c622fd364497517e866d5c981, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2515812042886131308, guid: 1793846c622fd364497517e866d5c981, type: 3}
       propertyPath: m_Name
       value: BoostPadNetworked
@@ -4898,6 +4902,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 379330692}
     m_Modifications:
+    - target: {fileID: 374441186143157495, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.40917426
+      objectReference: {fileID: 0}
+    - target: {fileID: 374441186143157495, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.91245633
+      objectReference: {fileID: 0}
+    - target: {fileID: 374441186143157495, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -131.694
+      objectReference: {fileID: 0}
     - target: {fileID: 747322845783775377, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
       propertyPath: linkedPortals.Array.size
       value: 1
@@ -5402,6 +5418,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8403956429379598098}
     m_Modifications:
+    - target: {fileID: 374441186143157495, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9029312
+      objectReference: {fileID: 0}
+    - target: {fileID: 374441186143157495, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.42978504
+      objectReference: {fileID: 0}
+    - target: {fileID: 374441186143157495, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 50.908
+      objectReference: {fileID: 0}
     - target: {fileID: 747322845783775377, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
       propertyPath: linkedPortals.Array.size
       value: 1
@@ -7840,6 +7868,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8403956429379598098}
     m_Modifications:
+    - target: {fileID: 374441186143157495, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.45347786
+      objectReference: {fileID: 0}
+    - target: {fileID: 374441186143157495, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.89126754
+      objectReference: {fileID: 0}
+    - target: {fileID: 374441186143157495, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 126.066
+      objectReference: {fileID: 0}
     - target: {fileID: 747322845783775377, guid: e016a11b9305f9349a5c9fafa1de6bca, type: 3}
       propertyPath: linkedPortals.Array.size
       value: 1
