@@ -99,9 +99,15 @@ public class NetworkedPlayerMovement : NetworkBehaviour
     {
         float drag = playerData.isIt.Value ? 0.88f : 0.9f;
 
+        if (isKnockedBack)
+        {
+            rb.linearVelocity *= drag;
+            return;
+        }
+
         rb.linearVelocity = new Vector2(
-            moveInput.x * moveSpeed * slowFactor,
-            moveInput.y * moveSpeed * slowFactor
+            moveInput.x * moveSpeed,
+            moveInput.y * moveSpeed
         ) + rb.linearVelocity * drag;
     }
 
@@ -249,4 +255,31 @@ public class NetworkedPlayerMovement : NetworkBehaviour
         slowFactor = 1f;
         slowRoutine = null;
     }
+    // --- Bumper knockback ---------------------------------------------------
+    private bool isKnockedBack;
+    private Coroutine knockbackCoroutine;
+
+    public void Bumped(Vector2 impulseForce, float duration)
+    {
+        if (!IsOwner) return; // only the owner controls this player's physics
+
+        if (knockbackCoroutine != null)
+            StopCoroutine(knockbackCoroutine);
+
+        knockbackCoroutine = StartCoroutine(KnockbackRoutine(impulseForce, duration));
+    }
+
+    private IEnumerator KnockbackRoutine(Vector2 impulseForce, float duration)
+    {
+        isKnockedBack = true;
+
+        rb.linearVelocity = Vector2.zero;
+        rb.AddForce(impulseForce, ForceMode2D.Impulse);
+
+        yield return new WaitForSeconds(duration);
+
+        isKnockedBack = false;
+        knockbackCoroutine = null;
+    }
+
 }
