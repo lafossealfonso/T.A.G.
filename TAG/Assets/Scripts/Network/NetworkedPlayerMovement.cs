@@ -282,4 +282,11 @@ public class NetworkedPlayerMovement : NetworkBehaviour
         knockbackCoroutine = null;
     }
 
+    public void Boost(float amount)
+    {
+        if (!IsOwner) return; // only the owner controls this player's physics
+
+        Vector2 direction = rb.linearVelocity.normalized;
+        rb.AddForce(direction * amount, ForceMode2D.Impulse);
+    }
 }

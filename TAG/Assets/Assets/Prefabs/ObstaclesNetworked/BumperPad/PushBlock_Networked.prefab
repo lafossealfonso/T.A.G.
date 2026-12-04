@@ -52,26 +52,24 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2043116099961642992, guid: e25c5ecbe170b1f44a211c5f7a919143, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2523946417202943924, guid: e25c5ecbe170b1f44a211c5f7a919143, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4764106320991148885}
+      addedObject: {fileID: 8787047183140556749}
     - targetCorrespondingSourceObject: {fileID: 2523946417202943924, guid: e25c5ecbe170b1f44a211c5f7a919143, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1112254297163473401}
-    - targetCorrespondingSourceObject: {fileID: 2523946417202943924, guid: e25c5ecbe170b1f44a211c5f7a919143, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5602277046580790701}
+      addedObject: {fileID: -4043599301301132295}
   m_SourcePrefab: {fileID: 100100000, guid: e25c5ecbe170b1f44a211c5f7a919143, type: 3}
 --- !u!1 &1506757350308275962 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2523946417202943924, guid: e25c5ecbe170b1f44a211c5f7a919143, type: 3}
   m_PrefabInstance: {fileID: 4030660331919716686}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4764106320991148885
+--- !u!114 &8787047183140556749
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -83,7 +81,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 463136511
+  GlobalObjectIdHash: 3883989801
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -96,7 +94,7 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
---- !u!114 &1112254297163473401
+--- !u!114 &-4043599301301132295
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -109,39 +107,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
-  bumpKickAmount: 6
-  minimumExitSpeed: 8
-  maximumExitSpeed: 25
+  bumpKickAmount: 161.1
+  minimumExitSpeed: 61.5
+  maximumExitSpeed: 159.4
   knockbackDuration: 0.2
   debugLineLength: 0.2
-  bumperPadFeedback: {fileID: 3249352972457092908}
+  bumperPadFeedback: {fileID: 0}
   feedbackCooldown: 0.1
---- !u!114 &5602277046580790701
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1506757350308275962}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1aaa73288dc1cc45967218a6a3547bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bumpKickAmount: 30.7
-  minimumExitSpeed: 2
-  maximumExitSpeed: 57
-  knockbackDuration: 0.2
-  debugLineLength: 0.2
-  bumperPadFeedback: {fileID: 3249352972457092908}
---- !u!114 &3249352972457092908 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1943247608235365986, guid: e25c5ecbe170b1f44a211c5f7a919143, type: 3}
-  m_PrefabInstance: {fileID: 4030660331919716686}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1506757350308275962}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

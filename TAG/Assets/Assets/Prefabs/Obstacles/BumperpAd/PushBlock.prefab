@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8626584825931302914}
   - component: {fileID: 1956035381003023095}
-  - component: {fileID: 1004396311943800251}
   - component: {fileID: 1943247608235365986}
+  - component: {fileID: 2043116099961642992}
   m_Layer: 0
   m_Name: PushBlock
   m_TagString: Untagged
@@ -45,7 +45,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 357d16f59d775224cb6f3023326fb12b, type: 2}
+  m_Material: {fileID: 6200000, guid: 91cb4c2fbb6b67b4d88fe2585460c324, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -81,24 +81,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.93, y: 0.62}
   m_EdgeRadius: 0
---- !u!114 &1004396311943800251
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2523946417202943924}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1aaa73288dc1cc45967218a6a3547bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bumpKickAmount: 30.7
-  minimumExitSpeed: 2
-  maximumExitSpeed: 57
-  knockbackDuration: 0.2
-  debugLineLength: 0.2
-  bumperPadFeedback: {fileID: 1943247608235365986}
 --- !u!114 &1943247608235365986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304,6 +286,24 @@ MonoBehaviour:
         BumpPositionMin: {x: 0, y: -40, z: 0}
         BumpPositionMax: {x: 0, y: -50, z: 0}
         ForceAbsolute: 0
+--- !u!114 &2043116099961642992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2523946417202943924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1aaa73288dc1cc45967218a6a3547bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bumpKickAmount: 30.7
+  minimumExitSpeed: 2
+  maximumExitSpeed: 57
+  knockbackDuration: 0.2
+  debugLineLength: 0.2
+  bumperPadFeedback: {fileID: 1943247608235365986}
 --- !u!1 &8779271263143934260
 GameObject:
   m_ObjectHideFlags: 0
